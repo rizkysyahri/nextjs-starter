@@ -2,7 +2,7 @@ echo "✅ Running Pre-push Checks..."
 
 # Type Checking
 echo "📝 Running TypeScript type check..."
-npm type-check
+npm run type-check
 if [ $? -ne 0 ]; then
   echo "❌ Type errors detected. Push aborted!"
   exit 1
@@ -10,7 +10,7 @@ fi
 
 # Linting
 echo "🔍 Linting code..."
-npm lint
+npm run lint
 if [ $? -ne 0 ]; then
   echo "❌ Linting errors detected. Push aborted!"
   exit 1
@@ -18,7 +18,7 @@ fi
 
 # Prettier Check
 echo "🎨 Checking code formatting..."
-npm format:check
+npm run format:check
 if [ $? -ne 0 ]; then
   echo "❌ Formatting issues detected. Run 'pnpm format' to fix. Push aborted!"
   exit 1
