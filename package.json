@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "format:check": "prettier --write 'src/**/*.{js,jsx,tsx,ts,css,less,scss,sass}'",
-    "prepare": "husky"
+    "prepare": "husky",
+    "type-check": "tsc --noEmit"
   },
   "lint-staged": {
     "**/*.{js,jsx,tsx,ts,css,less,scss,sass}": [
