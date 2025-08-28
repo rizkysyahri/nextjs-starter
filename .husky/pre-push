@@ -1,0 +1,43 @@
+echo "✅ Running Pre-push Checks..."
+
+# Type Checking
+echo "📝 Running TypeScript type check..."
+pnpm type-check
+if [ $? -ne 0 ]; then
+  echo "❌ Type errors detected. Push aborted!"
+  exit 1
+fi
+
+# Linting
+echo "🔍 Linting code..."
+pnpm lint
+if [ $? -ne 0 ]; then
+  echo "❌ Linting errors detected. Push aborted!"
+  exit 1
+fi
+
+# Prettier Check
+echo "🎨 Checking code formatting..."
+pnpm format:check
+if [ $? -ne 0 ]; then
+  echo "❌ Formatting issues detected. Run 'pnpm format' to fix. Push aborted!"
+  exit 1
+fi
+
+# Running Tests
+# echo "🧪 Running tests..."
+# pnpm test
+# if [ $? -ne 0 ]; then
+#   echo "❌ Tests failed. Push aborted!"
+#   exit 1
+# fi
+
+# Security Audit
+# echo "🔒 Running security audit..."
+# pnpm audit --groups dependencies
+# if [ $? -ne 0 ]; then
+#   echo "❌ Security vulnerabilities found. Push aborted!"
+#   exit 1
+# fi
+
+echo "🚀 All checks passed. Proceeding with push..."
