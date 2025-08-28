@@ -10,7 +10,7 @@
     "format:check": "prettier --write 'src/**/*.{js,jsx,tsx,ts,css,less,scss,sass}'",
     "prepare": "husky"
   },
-   "lint-staged": {
+  "lint-staged": {
     "**/*.{js,jsx,tsx,ts,css,less,scss,sass}": [
       "eslint --fix",
       "prettier --write "
@@ -25,6 +25,8 @@
     "react-dom": "19.1.0"
   },
   "devDependencies": {
+    "@commitlint/cli": "^19.8.1",
+    "@commitlint/config-conventional": "^19.8.1",
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
